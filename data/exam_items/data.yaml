@@ -1,0 +1,12 @@
+
+path: "F:/Campus-Sentinel-AI/data/exam_items"
+
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: "mobile phone"
+  1: "smartwatch"
+  2: "traditional wristwatch"
+  3: "fitness tracker"

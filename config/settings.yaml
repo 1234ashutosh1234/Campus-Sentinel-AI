@@ -1,0 +1,82 @@
+
+# ==========================================
+# CAMPUS SENTINEL AI - HYBRID CONFIGURATION
+# ==========================================
+
+camera:
+  source: 0
+  label: "Exam Entrance"
+  width: 1280
+  height: 720
+
+detection:
+  image_size: 640
+
+  # Standard YOLO26 confidence
+  confidence: 0.20
+
+  # Separate YOLO-World confidence
+  world_confidence: 0.15
+
+  # Minimum confidence for each returned class.
+  # Initial values for experimentation, not validated accuracy.
+  class_min_confidence:
+
+    # YOLO26 common objects
+    mobile phone: 0.45
+    laptop: 0.40
+    backpack: 0.40
+    handbag: 0.40
+    suitcase: 0.40
+    book: 0.40
+    knife: 0.45
+    scissors: 0.40
+
+    # YOLO-World additional objects
+    smartwatch: 0.35
+    traditional wristwatch: 0.40
+    fitness tracker: 0.40
+    calculator: 0.40
+    wireless earbuds: 0.45
+    headphones: 0.40
+    USB flash drive: 0.45
+    power bank: 0.40
+    neckband: 0.40
+    electronic pen: 0.40
+    pager: 0.40
+    paper slip: 0.40
+    handwritten notes: 0.40
+    digital camera: 0.40
+
+alerts:
+  # Require repeated detection before saving an alert.
+  frame_window: 5
+  min_hits: 3
+
+  # Rearm after a class has been absent for five seconds.
+  rearm_after_seconds: 5
+
+  # Only these categories generate review alerts.
+  manual_check_classes:
+    - mobile phone
+    - laptop
+    - backpack
+    - handbag
+    - suitcase
+    - book
+    - knife
+    - scissors
+    - smartwatch
+    - traditional wristwatch
+    - fitness tracker
+    - calculator
+    - wireless earbuds
+    - headphones
+    - USB flash drive
+    - power bank
+    - neckband
+    - electronic pen
+    - pager
+    - paper slip
+    - handwritten notes
+    - digital camera

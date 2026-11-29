@@ -1,0 +1,29 @@
+# Extract the ZIP into F:\Campus-Sentinel-AI, then install the kit:
+cd F:\Campus-Sentinel-AI\campus_sentinel_person_accuracy_kit
+.\INSTALL_KIT.ps1
+cd F:\Campus-Sentinel-AI
+
+.\.venv\Scripts\Activate.ps1
+python -m pip install opencv-python pyyaml ultralytics numpy
+if (-not (Test-Path .\datasets\person_eval\person_eval.yaml)) {
+    Copy-Item .\datasets\person_eval\person_eval.yaml.example .\datasets\person_eval\person_eval.yaml
+}
+
+# Capture independent sessions. Type YES in the capture window's PowerShell prompt.
+python scripts\capture_person_frames.py --split train --session-id corridor_train_day1 --camera 0 --backend msmf --scene-note "indoor corridor daytime"
+python scripts\capture_person_frames.py --split val --session-id corridor_val_day2 --camera 0 --backend msmf --scene-note "indoor corridor evening"
+python scripts\capture_person_frames.py --split test --session-id gate_test_day3 --camera 0 --backend msmf --scene-note "gate test held-out"
+
+# After annotation, run structure audit:
+python scripts\audit_person_dataset.py --data datasets\person_eval\person_eval.yaml
+
+# Baseline test (only after test split is labelled and locked):
+python scripts\evaluate_person_detector.py --data datasets\person_eval\person_eval.yaml --model yolo26n.pt --split test --imgsz 416 --device cpu
+
+# Camera speed tests: keep all scene/settings constant across comparisons:
+python scripts\benchmark_person_camera.py --model yolo26n.pt --camera 0 --backend msmf --imgsz 320 --conf 0.35 --interval-ms 200 --seconds 60 --device cpu
+python scripts\benchmark_person_camera.py --model yolo26n.pt --camera 0 --backend msmf --imgsz 416 --conf 0.35 --interval-ms 200 --seconds 60 --device cpu --output runs\campus_sentinel\person_detector_eval\camera_benchmark_416.json
+python scripts\benchmark_person_camera.py --model yolo26n.pt --camera 0 --backend msmf --imgsz 640 --conf 0.35 --interval-ms 200 --seconds 60 --device cpu --output runs\campus_sentinel\person_detector_eval\camera_benchmark_640.json
+
+# Optional fine-tuning AFTER audit and baseline:
+python scripts\train_person_detector.py --data datasets\person_eval\person_eval.yaml --model yolo26n.pt --epochs 30 --imgsz 416 --batch 4 --device cpu --name person_yolo26n_campus_v1

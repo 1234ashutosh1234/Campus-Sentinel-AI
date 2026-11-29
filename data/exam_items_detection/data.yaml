@@ -1,0 +1,12 @@
+path: F:/Campus-Sentinel-AI/data/exam_items_detection
+train: train/images
+val: val/images
+test: test/images
+names:
+  0: Bangles
+  1: Neckband
+  2: PowerBank
+  3: Ring
+  4: mobile phone
+  5: smartwatch
+  6: traditional wristwatch

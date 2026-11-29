@@ -1,0 +1,4 @@
+# Local missing-person assistance records and snapshots (do not commit private case data)
+data/missing_person_assistance/
+runs/campus_sentinel/teacher_demo_events/
+runs/campus_sentinel/person_detector_eval/

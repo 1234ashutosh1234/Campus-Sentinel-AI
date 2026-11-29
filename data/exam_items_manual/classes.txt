@@ -1,0 +1,4 @@
+0: mobile phone
+1: smartwatch
+2: traditional wristwatch
+3: fitness tracker
